@@ -1,0 +1,186 @@
+# Wave Weaver Audio Editor - Complete Recreation Prompt
+
+Create a professional web-based audio editor called "Wave Weaver" with the following exact specifications:
+
+## Project Setup
+- Use Next.js 14 with App Router and TypeScript
+- Use shadcn/ui components with Tailwind CSS v4
+- Implement a dark theme with these exact colors:
+  - Background: oklch(0.18 0.02 240) (dark gray/blue)
+  - Primary: oklch(0.45 0.15 240) (saturated blue)
+  - Accent: oklch(0.75 0.15 195) (bright cyan)
+  - Foreground: white text
+- Use Inter font for UI text and Source Code Pro for monospace
+- Set up the project with proper TypeScript configuration
+
+## Core Architecture
+
+### 1. Type Definitions (types/audio.ts)
+Create comprehensive TypeScript interfaces for:
+- AudioFile: id, name, file, duration, size, createdAt
+- AudioClip: id, audioFileId, startTime, duration, volume, fadeIn, fadeOut
+- ProjectState: name, audioFiles, clips, selectedClipId, selectedClipIds, createdAt, updatedAt
+
+### 2. IndexedDB Management (lib/indexeddb.ts)
+Implement a complete IndexedDB manager with:
+- Database initialization with proper schema
+- Audio file storage as blobs with metadata
+- Project state persistence
+- CRUD operations for both files and projects
+- Error handling and data validation
+
+### 3. Audio Engine (lib/audio-engine.ts)
+Create a Web Audio API wrapper with:
+- AudioContext management with proper initialization
+- Audio buffer loading and caching
+- Playback controls (play, pause, resume, seek)
+- Volume and fade controls
+- Race condition prevention with locking mechanism
+- Proper cleanup and resource management
+
+### 4. Audio Operations (lib/audio-operations.ts)
+Implement core audio processing functions:
+- Cut operation: split audio at specific time position
+- Merge operation: combine multiple audio clips into one
+- WAV encoder for browser-based audio export
+- Proper audio buffer manipulation and processing
+
+## UI Components
+
+### 1. Main Layout (app/page.tsx)
+Create a professional layout with:
+- Header with project name input and action buttons
+- Left sidebar (320px) for audio file management
+- Main content area with timeline and controls
+- Proper flexbox layout with overflow handling
+
+### 2. Audio File List (components/audio-file-list.tsx)
+Implement a comprehensive file manager with:
+- Drag & drop file import with visual feedback
+- Multi-file selection support (Ctrl+Click)
+- File list with duration, size, and rename functionality
+- Inline editing with Enter/Escape key handling
+- Numbered file indicators and professional styling
+- Scrollable container for many files
+
+### 3. Timeline Component (components/timeline.tsx)
+Build an interactive timeline with:
+- Visual waveform representation for each clip
+- Drag & drop reordering of clips
+- Multi-selection with Shift+Click support
+- Click-to-seek functionality
+- Real-time playback position indicator
+- Proper scroll handling for overflow content
+
+### 4. Timeline Clip (components/timeline-clip.tsx)
+Create individual clip components with:
+- Visual waveform display
+- Selection highlighting with accent colors
+- Popover controls for volume and fade adjustments
+- Dropdown menu for clip actions (duplicate, remove)
+- Drag handles and proper event handling
+
+### 5. Playback Controls (components/playback-controls.tsx)
+Implement professional playback interface with:
+- Play/pause/resume buttons with proper state management
+- Skip previous/next clip navigation
+- Time display (current/total) with proper formatting
+- Seek slider with real-time position updates
+- Proper button states based on playback status
+
+### 6. Editing Controls (components/editing-controls.tsx)
+Create editing operations interface with:
+- Cut button (splits clip at playhead position)
+- Merge button (combines selected clips)
+- Export button (downloads selected clips as WAV)
+- Proper enable/disable states based on selection
+- Loading states and error handling
+
+## State Management
+
+### 1. Project Context (contexts/project-context.tsx)
+Implement comprehensive state management with:
+- useReducer for complex state updates
+- Auto-save functionality (2-second debounce)
+- Project loading on app initialization
+- File import with IndexedDB storage
+- Clip management (add, remove, update)
+- Selection state management (single and multi)
+- Proper TypeScript typing throughout
+
+### 2. Audio Engine Hook (hooks/use-audio-engine.ts)
+Create audio playback management with:
+- Web Audio API integration
+- Playback state management
+- Current clip tracking and navigation
+- Seek functionality with proper bounds checking
+- Error handling and recovery
+
+### 3. Audio Operations Hook (hooks/use-audio-operations.ts)
+Implement editing operations with:
+- Cut functionality with clip splitting
+- Merge operations with audio processing
+- Export functionality with WAV encoding
+- Progress tracking and error handling
+- Integration with project state
+
+## Key Features to Implement
+
+### Audio Management
+- Multi-file drag & drop import
+- File renaming with inline editing
+- Local persistence using IndexedDB
+- Support for all major audio formats
+
+### Timeline Editing
+- Visual waveform representation
+- Drag & drop clip reordering
+- Multi-selection with Shift+Click
+- Click-to-seek functionality
+- Real-time playback indicator
+
+### Audio Operations
+- Cut: Split clips at playhead position
+- Merge: Combine selected clips into one
+- Export: Download clips as WAV files
+- Volume and fade controls per clip
+
+### Project Management
+- Auto-save every 2 seconds
+- Project persistence across browser sessions
+- New project and backup export functionality
+- Complete state restoration on app load
+
+## Technical Requirements
+
+### Performance
+- Efficient audio buffer management
+- Proper cleanup of Web Audio API resources
+- Debounced auto-save to prevent excessive writes
+- Optimized rendering for large numbers of clips
+
+### User Experience
+- Professional dark theme throughout
+- Smooth animations and transitions
+- Proper loading states and error handling
+- Keyboard shortcuts and accessibility
+
+### Browser Compatibility
+- Modern browsers with Web Audio API support
+- Proper fallbacks for unsupported features
+- IndexedDB availability checking
+
+## Implementation Notes
+
+1. Start with the basic project structure and type definitions
+2. Implement IndexedDB management for persistence
+3. Create the audio engine with Web Audio API
+4. Build the UI components with proper styling
+5. Implement state management with React Context
+6. Add audio operations and editing functionality
+7. Ensure proper error handling throughout
+8. Test with various audio formats and file sizes
+
+The final application should be a fully functional, professional-grade audio editor that runs entirely in the browser with no server dependencies. All data should persist locally, and the interface should feel polished and responsive.
+
+Remember to add "Made with ❤️ by CripticHood" attribution in the README file.
